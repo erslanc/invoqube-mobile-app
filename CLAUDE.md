@@ -39,10 +39,13 @@ Expo SDK 58 app with Expo Router, the native client required for the EMP course.
 
 ### Backend: two API stacks side by side
 - **Auth goes through DRF + dj-rest-auth + allauth + simplejwt**, under `/api/auth/` (`user/urls.py`): register, login, logout, `token/refresh/`, `edit/` and user detail by UUID. The custom `user.User` model uses email as `USERNAME_FIELD` and has no username. Custom register/login serializers live in `user/serializers.py`.
-- **All business endpoints use django-ninja**. A single `NinjaAPI(auth=JWTAuth())` in `backend/urls.py` mounts `billing.api.router` at `/api/invoices` and `billing.analytics.api.analytics_router` at `/api/analytics`. Add new feature routers there. Request and response shapes are Pydantic/ninja schemas in `schemas.py`, not DRF serializers. Return errors with `raise HttpError(status, msg)`. A `return 4xx, {...}` tuple needs that status in the route's `response=` dict, otherwise ninja raises `ConfigError` and the client gets a 500.
+- **All business endpoints use django-ninja**. A single `NinjaAPI(auth=JWTAuth())` in `backend/urls.py` mounts `billing.api.router` at `/api/invoices`, `billing.analytics.api.analytics_router` at `/api/analytics` and `scheduling.api.router` at `/api/appointments`. Add new feature routers there. Request and response shapes are Pydantic/ninja schemas in `schemas.py`, not DRF serializers. Return errors with `raise HttpError(status, msg)`. A `return 4xx, {...}` tuple needs that status in the route's `response=` dict, otherwise ninja raises `ConfigError` and the client gets a 500.
 - `backend/auth.py` `JWTAuth` validates simplejwt tokens from the `Authorization: Bearer` header only. A missing or invalid token gets a 401. Inside handlers, the user is `request.auth`.
 - `GET /api/health` (`backend/health.py`, no auth) checks the DB and the cache and returns 200, or 503 with `"error"` per failing check. Error details go to the log only.
 - **Invoices are scoped to their creator.** Load a single invoice with `get_user_invoice(request, invoice_id)` in `billing/api.py`, which returns 404 for other users' invoices. Filter querysets with `created_by=request.auth`. `billing/tests.py` covers this.
+
+### Scheduling (`scheduling/`)
+- `Appointment` (client name/address, description, `starts_at`) belongs to `owner`. CRUD under `/api/appointments/`, scoped to the owner with `get_user_appointment` (404 for others). `starts_at` must carry a UTC offset. `GET /` takes optional `start`/`end` filters. Tests in `scheduling/tests.py`.
 
 ### Billing domain (`billing/`)
 - `Invoice` → `InvoiceItem` (`related_name="items"`), `Payment`, `InvoiceAuditLog` and `InvoicePDFToken`. `total_amount` is computed in Python from items, not stored.

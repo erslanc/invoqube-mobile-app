@@ -28,7 +28,7 @@ npx -y expo-doctor
 - `src/app/` holds the routes (Expo Router). `_layout.tsx` is the root stack: it shows `login` and `register` when signed out, and the tabs plus the invoice screens when signed in.
 - `src/app/(tabs)/` holds the bottom tabs, which mirror the web pages: Home (`index.tsx`, the dashboard), Invoices (search and status filter), Analytics, Schedule and Account (profile, avatar, log out).
 - `src/app/invoices/` holds `new.tsx`, `[id]/index.tsx` (detail: share PDF, mark as paid, and edit or delete for drafts) and `[id]/edit.tsx`.
-- Schedule shows invoice due dates on a month calendar. The web schedule page shows hard-coded sample appointments, because the backend has no appointments API.
+- Schedule shows appointments and invoice due dates on a month calendar. `src/app/appointments/` holds the add and edit screens (edit also deletes). Appointments come from `/api/appointments/`.
 - `src/components/` holds the shared UI: `ui.tsx` (cards, buttons, fields, stat cards), `InvoiceCard`, `InvoiceForm` (shared by new and edit) and `DateField`.
 - `src/lib/api.ts` is the API client. It keeps the JWT access and refresh tokens in `expo-secure-store`, sends `Authorization: Bearer`, and refreshes the access token once on a 401. The signed-in user's id comes from the access token's `user_id` claim.
 - `src/lib/session.tsx` holds the signed-in state. `src/lib/useApi.ts` loads a GET endpoint each time a screen gains focus.
