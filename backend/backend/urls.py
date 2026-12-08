@@ -22,10 +22,12 @@ from backend.auth import JWTAuth
 from backend.health import health_router
 from billing.analytics.api import analytics_router
 from billing.api import router
+from scheduling.api import router as appointments_router
 
 api = NinjaAPI(auth=JWTAuth())
 api.add_router("/invoices", router)
 api.add_router("/analytics", analytics_router)
+api.add_router("/appointments", appointments_router)
 api.add_router("/health", health_router)
 
 urlpatterns = [

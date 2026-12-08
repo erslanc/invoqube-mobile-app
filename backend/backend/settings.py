@@ -105,6 +105,7 @@ INSTALLED_APPS = [
     "channels",
     "user",
     "billing",
+    "scheduling",
 ]
 
 JWT_SECRET = SECRET_KEY
