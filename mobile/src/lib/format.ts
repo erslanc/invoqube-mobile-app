@@ -33,3 +33,7 @@ export const statusColors: Record<InvoiceStatus, string> = {
   overdue: '#dc2626',
   cancelled: '#9ca3af',
 };
+
+export function formatTime(iso: string) {
+  return new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}

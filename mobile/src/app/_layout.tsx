@@ -24,6 +24,8 @@ function RootStack() {
         <Stack.Screen name="invoices/new" options={{ title: 'New invoice' }} />
         <Stack.Screen name="invoices/[id]/index" options={{ title: 'Invoice' }} />
         <Stack.Screen name="invoices/[id]/edit" options={{ title: 'Edit invoice' }} />
+        <Stack.Screen name="appointments/new" options={{ title: 'New appointment' }} />
+        <Stack.Screen name="appointments/[id]" options={{ title: 'Appointment' }} />
       </Stack.Protected>
       <Stack.Protected guard={!signedIn}>
         <Stack.Screen name="login" options={{ headerShown: false }} />

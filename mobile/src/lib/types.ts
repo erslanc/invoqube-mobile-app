@@ -58,3 +58,21 @@ export interface User {
   country: string | null;
   phone: string | null;
 }
+
+// Mirrors backend/scheduling/schemas.py. starts_at is ISO 8601 with an offset.
+export interface Appointment {
+  id: number;
+  client_name: string;
+  client_address: string;
+  description: string;
+  starts_at: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface AppointmentInput {
+  client_name: string;
+  client_address: string;
+  description: string;
+  starts_at: string;
+}
