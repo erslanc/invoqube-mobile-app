@@ -5,11 +5,13 @@ Native iOS and Android app for Invoqube, built with Expo (SDK 58) and Expo Route
 ## Run
 
 1. Start the backend from the repo root: `docker compose up --build`, then `./manage.sh seed` for test data.
-2. Add your computer's LAN IP to `DJANGO_ALLOWED_HOSTS` in the backend `.env`, otherwise Django rejects the phone's requests with 400.
+2. Add your computer's LAN IP to `DJANGO_ALLOWED_HOSTS` in the backend `.env`, otherwise Django rejects the phone's requests with 400. Restart the backend afterwards (`docker compose up -d backend`).
+
+   The app talks to Django directly on port 8000. Locally nginx (port 80) exits on start, because `nginx.conf` proxies to a `frontend` service that the local `docker-compose.yml` does not have.
 3. In `mobile/`:
    ```bash
    npm install
-   cp .env.example .env.local   # set EXPO_PUBLIC_API_URL to http://<your LAN IP>
+   cp .env.example .env.local   # set EXPO_PUBLIC_API_URL to http://<your LAN IP>:8000
    npm start                    # scan the QR code with Expo Go
    ```
 4. Log in with a seeded user, e.g. `test@test.com` / `testpass123`.
