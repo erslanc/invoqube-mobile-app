@@ -444,7 +444,7 @@ Aplikacija ne uporablja lokacije, kamere, mikrofona (`microphonePermission: fals
 ### 4.1 Tok zaslonov
 
 ```mermaid
-flowchart LR
+flowchart TB
     L[Prijava] -->|Create one| R[Registracija]
     R -->|Sign in| L
     L -->|uspešna prijava| T
@@ -556,7 +556,7 @@ flowchart TB
 ### 5.2 Vsebniki (C4, raven 2)
 
 ```mermaid
-flowchart LR
+flowchart TB
     APP[Invoqube mobile<br/>Expo / React Native] -->|HTTPS / JSON| NGX[nginx<br/>obratni posrednik]
     WEB[Spletna aplikacija<br/>Next.js :3000] --> NGX
     NGX -->|/api/, /uploads/| BE[Django + gunicorn :8000<br/>DRF auth + django-ninja]
