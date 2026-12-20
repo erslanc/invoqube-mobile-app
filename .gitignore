@@ -21,7 +21,7 @@ frontend/out/
 frontend/# production
 frontend/build
 # misc
-frontend/.DS_Store
+.DS_Store
 frontend/*.pem
 
 # debug
