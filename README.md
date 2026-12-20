@@ -69,3 +69,6 @@ Glavni cilji so:
 * Možnost prihodnjih nadgradenj (analitika, integracije, razširitve funkcionalnosti)
 
 ---
+## Dokumentacija
+
+* [Tehnična dokumentacija mobilne aplikacije](docs/Tehnicna-dokumentacija.md)
